@@ -8,8 +8,10 @@ import check_site  # noqa: E402
 
 
 def card(name="alpha", version="v0.2.0", attr=" data-version", status="beta",
-         license_tag="Apache-2.0", cmd=None, kind="Library", lang="Go"):
+         license_tag="Apache-2.0", cmd=None, kind="Library", lang="Go", links=None):
     cmd = cmd or f"go get github.com/taumatix/{name}"
+    links = [f"https://pkg.go.dev/github.com/taumatix/{name}"] if links is None else links
+    anchors = "".join(f'<a href="{url}">x</a>' for url in links)
     return (
         f'<article class="card" data-repo="{name}">'
         f'<div class="card-top"><h3><a href="https://github.com/taumatix/{name}">{name}</a></h3>'
@@ -17,12 +19,17 @@ def card(name="alpha", version="v0.2.0", attr=" data-version", status="beta",
         f'<div class="tags"><span class="tag kind lib">{kind}</span><span class="tag">{lang}</span>'
         f'<span class="tag plain">{license_tag}</span></div>'
         f'<div class="status status-{status}"><b>x</b></div>'
-        f'<div class="cmd mono">{cmd}</div></article>'
+        f'<div class="cmd mono">{cmd}</div><div class="card-links">{anchors}</div></article>'
     )
 
 
-def page(cards, libs=1, tools=0, go=1, swift=0, pins=1, apache=1, pin_rows=("alpha",)):
+def page(cards, libs=1, tools=0, go=1, swift=0, pins=1, apache=1, pin_rows=("alpha",), group=None):
+    """Each card goes in the group its status names, or all in `group` to misplace them."""
     total = libs + tools
+    groups = "".join(
+        f'<h3 id="{level}">{level}</h3>'
+        + "".join(c for c in cards if (group or c.split("status status-")[1].split('"')[0]) == level)
+        for level in ("stable", "beta", "experimental"))
     rows = "".join(f"<tr><td>{n}</td><td>y</td></tr>" for n in pin_rows)
     return (
         f'<span class="eyebrow"><span class="dot"></span> {libs} libraries and {tools} tools, all released and installable</span>'
@@ -30,13 +37,14 @@ def page(cards, libs=1, tools=0, go=1, swift=0, pins=1, apache=1, pin_rows=("alp
         f'<div class="stat"><b>{go} + {swift}</b><span>Go and Swift</span></div>'
         f'<div class="stat"><b>{pins} / {total}</b><span>declare an UPSTREAM.md</span></div>'
         f'<div class="stat"><b>{apache} / {total}</b><span>Apache-2.0 licensed</span></div>'
-        f'<h3 id="libraries">Libraries</h3>{"".join(cards)}<h3 id="tools">Tools</h3>'
+        f'{groups}'
         f'<section id="pins"><table><tbody>{rows}</tbody></table></section>'
     )
 
 
-def repo(tag="v0.2.0", prerelease=False, license_id="Apache-2.0", upstream=True):
-    return {"tag": tag, "prerelease": prerelease, "license": license_id, "upstream": upstream}
+def repo(tag="v0.2.0", prerelease=False, license_id="Apache-2.0", upstream=True, website=None):
+    return {"tag": tag, "prerelease": prerelease, "license": license_id, "upstream": upstream,
+            "website": website}
 
 
 class LandingPage(unittest.TestCase):
@@ -77,8 +85,49 @@ class LandingPage(unittest.TestCase):
                           cmd="go get github.com/taumatix/alpha@v0.2.0-beta.1")])
         self.assertDrift(html, {"alpha": repo("v0.2.0-beta.1", prerelease=True)}, "drop data-version")
 
+    def test_a_card_outside_its_maturity_group(self):
+        self.assertDrift(page([card()], group="stable"), {"alpha": repo()}, "belongs in the beta group")
+
+    def test_a_card_outside_every_group(self):
+        html = card() + page([], libs=1)
+        self.assertDrift(html, {"alpha": repo()}, "belongs in the beta group")
+
+    def test_a_go_library_links_its_godoc(self):
+        self.assertDrift(page([card(links=[])]), {"alpha": repo()}, "link its GoDoc")
+
+    def test_another_modules_godoc_does_not_count(self):
+        links = ["https://pkg.go.dev/github.com/taumatix/alpha-other"]
+        self.assertDrift(page([card(links=links)]), {"alpha": repo()}, "link its GoDoc")
+
+    def test_a_cli_that_is_also_a_library_links_its_godoc(self):
+        html = page([card(kind="CLI + library", links=[])], libs=0, tools=1)
+        self.assertDrift(html, {"alpha": repo()}, "link its GoDoc")
+
+    def test_a_program_needs_no_godoc(self):
+        html = page([card(kind="Server", links=[])], libs=0, tools=1)
+        self.assertEqual(check_site.check_landing(html, {"alpha": repo()}), [])
+
+    def test_a_website_is_linked_beside_the_godoc(self):
+        repos = {"alpha": repo(website="https://alpha.example")}
+        self.assertDrift(page([card()]), repos, "link its website")
+        both = card(links=["https://alpha.example/", "https://pkg.go.dev/github.com/taumatix/alpha"])
+        self.assertEqual(check_site.check_landing(page([both]), repos), [])
+
+    def test_a_homepage_that_is_godoc_or_github_is_not_a_website(self):
+        self.assertIsNone(check_site.website_of("https://pkg.go.dev/github.com/taumatix/alpha"))
+        self.assertIsNone(check_site.website_of("https://github.com/taumatix/alpha"))
+        self.assertIsNone(check_site.website_of(""))
+        self.assertIsNone(check_site.website_of(None))
+        self.assertEqual(check_site.website_of("https://alpha.example"), "https://alpha.example")
+
+    def test_a_prerelease_godoc_link_names_the_version(self):
+        shown = dict(version="v0.2.0-beta.1", attr="", cmd="go get github.com/taumatix/alpha@v0.2.0-beta.1")
+        repos = {"alpha": repo("v0.2.0-beta.1", prerelease=True)}
+        self.assertDrift(page([card(**shown)]), repos, "GoDoc link must name v0.2.0-beta.1")
+
     def test_a_correct_prerelease_card(self):
         html = page([card(version="v0.2.0-beta.1", attr="",
+                          links=["https://pkg.go.dev/github.com/taumatix/alpha@v0.2.0-beta.1/mods"],
                           cmd="go get github.com/taumatix/alpha@v0.2.0-beta.1")])
         self.assertEqual(check_site.check_landing(html, {"alpha": repo("v0.2.0-beta.1", prerelease=True)}), [])
 

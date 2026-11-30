@@ -21,6 +21,8 @@ VERSION = re.compile(r'<span class="version"( data-version)?>([^<]+)</span>')
 SEMVER = re.compile(r"^v?(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?$")
 CMD = re.compile(r'<div class="cmd mono">(.*?)</div>', re.S)
 CMD_VERSION = re.compile(r'(?:@|from: ")v?(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)')
+KIND = re.compile(r'<span class="tag kind(?: lib)?">([^<]+)</span>')
+GROUP = re.compile(r'id="(stable|beta|experimental)"')
 
 
 def semver_key(tag):
@@ -33,9 +35,39 @@ def semver_key(tag):
     return (int(match.group(1)), int(match.group(2)), int(match.group(3)), pre is None, parts)
 
 
+def website_of(homepage):
+    """A repository's homepage, when it is a website of its own rather than GoDoc or GitHub."""
+    if not homepage or homepage.startswith(("https://pkg.go.dev/", "https://github.com/")):
+        return None
+    return homepage
+
+
+def kind_of(body):
+    match = KIND.search(body)
+    return match.group(1) if match else ""
+
+
+def check_links(name, body, repo):
+    """A Go library links its GoDoc; a project with a website links that too."""
+    errors = []
+    links = re.findall(r'<a href="([^"]+)"', body)
+    if '<span class="tag">Go</span>' in body and "library" in kind_of(body).lower():
+        godoc = f"https://pkg.go.dev/github.com/taumatix/{name}"
+        ours = [x for x in links if x == godoc or x.startswith((godoc + "/", godoc + "@"))]
+        if not ours:
+            errors.append(f"is a Go library: link its GoDoc, {godoc}")
+        # Without a version, pkg.go.dev shows the latest stable release.
+        elif repo["prerelease"] and not any(f"@{repo['tag']}" in x for x in ours):
+            errors.append(f"GoDoc link must name {repo['tag']}")
+    website = repo["website"]
+    if website and website.rstrip("/") not in [x.rstrip("/") for x in links]:
+        errors.append(f"link its website, {website}")
+    return errors
+
+
 def check_card(name, body, repo):
     """Errors in one project card, given what GitHub reports about its repository."""
-    errors = []
+    errors = check_links(name, body, repo)
     status = re.search(r'class="status status-(\w+)"', body)
     if not status:
         errors.append("has no status line")
@@ -82,7 +114,7 @@ def check_card(name, body, repo):
 
 def check_landing(html, repos):
     """Errors in the landing page. repos maps each public project to
-    {"tag", "prerelease", "license", "upstream"}."""
+    {"tag", "prerelease", "license", "upstream", "website"}."""
     errors = []
     cards = dict(CARD.findall(html))
     for name in sorted(set(repos) - set(cards)):
@@ -93,14 +125,22 @@ def check_landing(html, repos):
             continue
         errors += [f"card {name!r}: {e}" for e in check_card(name, body, repos[name])]
 
+    # Cards are grouped by maturity: each sits under the heading its status names.
+    groups = [(m.start(), m.group(1)) for m in GROUP.finditer(html)]
+    for match in CARD.finditer(html):
+        status = re.search(r'class="status status-(\w+)"', match.group(2))
+        group = next((level for start, level in reversed(groups) if start < match.start()), None)
+        if status and group != status.group(1):
+            errors.append(f"card {match.group(1)!r} belongs in the {status.group(1)} group, not {group}")
+
     pins = re.search(r'<section id="pins">(.*?)</section>', html, re.S)
     rows = set(re.findall(r"<tr><td>([^<]+)</td>", pins.group(1))) if pins else set()
     for name in sorted(n for n in repos if repos[n]["upstream"] and n not in rows):
         errors.append(f"{name!r} has an UPSTREAM.md and no row in the pin table")
 
-    libraries_part, _, tools_part = html.partition('id="tools"')
-    libraries, tools = len(CARD.findall(libraries_part)), len(CARD.findall(tools_part))
     total = len(cards)
+    libraries = sum(kind_of(b) == "Library" for b in cards.values())
+    tools = total - libraries
     languages = {lang: sum(f'<span class="tag">{lang}</span>' in b for b in cards.values())
                  for lang in ("Go", "Swift")}
     stats = {label: value for value, label in re.findall(r'<div class="stat"><b>([^<]+)</b><span>([^<]+)</span>', html)}
@@ -166,6 +206,7 @@ def public_projects():
             "tag": newest and newest["tag_name"],
             "prerelease": bool(newest and newest["prerelease"]),
             "license": (repo["license"] or {}).get("spdx_id"),
+            "website": website_of(repo["homepage"]),
             "upstream": get(f"/repos/taumatix/{name}/contents/UPSTREAM.md", missing_ok=True) is not None,
         }
     return projects
