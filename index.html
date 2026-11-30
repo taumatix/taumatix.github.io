@@ -90,10 +90,10 @@
         <div class="card-links"><a href="https://homeassistant-go.taumatix.dev/">Docs</a><a href="https://github.com/taumatix/homeassistant-go/blob/main/UPSTREAM.md">Upstream pin</a></div>
       </article>
       <article class="card" data-repo="claude-agent-sdk-go">
-        <div class="card-top"><h3><a href="https://github.com/taumatix/claude-agent-sdk-go">claude-agent-sdk-go</a></h3><span class="version" data-version>v0.12.0</span></div>
+        <div class="card-top"><h3><a href="https://github.com/taumatix/claude-agent-sdk-go">claude-agent-sdk-go</a></h3><span class="version" data-version>v1.0.0</span></div>
         <p>Unofficial Go SDK for the Claude Agent API, ported from the official Python Agent SDK.</p>
         <div class="tags"><span class="tag kind lib">Library</span><span class="tag">Go</span><span class="tag plain">Apache-2.0</span></div>
-        <div class="status status-beta"><b>Beta.</b> Pre-1.0: the API is still settling. Incompatible changes bump the minor version and are in the changelog.</div>
+        <div class="status status-stable"><b>Stable.</b> 1.x. Semantic Versioning, and CI fails a pull request that makes an incompatible public API change.</div>
         <div class="cmd mono">go get github.com/taumatix/claude-agent-sdk-go</div>
         <div class="card-links"><a href="https://pkg.go.dev/github.com/taumatix/claude-agent-sdk-go">Docs</a><a href="https://github.com/taumatix/claude-agent-sdk-go/blob/main/UPSTREAM.md">Upstream pin</a></div>
       </article>
@@ -136,11 +136,11 @@
         <div class="card-links"><a href="https://github.com/taumatix/ripple#readme">Readme</a><a href="https://github.com/taumatix/ripple/blob/main/UPSTREAM.md">Upstream pin</a></div>
       </article>
       <article class="card" data-repo="claude-mods-go">
-        <div class="card-top"><h3><a href="https://github.com/taumatix/claude-mods-go">claude-mods-go</a></h3><span class="version" data-version>v0.1.0</span></div>
+        <div class="card-top"><h3><a href="https://github.com/taumatix/claude-mods-go">claude-mods-go</a></h3><span class="version">v0.2.0-beta.1</span></div>
         <p>Write Claude Code mods in Go. The modgo tool packages a Go program as a mods plugin; the runtime library is what the program imports.</p>
         <div class="tags"><span class="tag kind">CLI + library</span><span class="tag">Go</span><span class="tag plain">Apache-2.0</span></div>
-        <div class="status status-experimental"><b>Experimental.</b> First release, v0.1.0. Expect rough edges.</div>
-        <div class="cmd mono">go install github.com/taumatix/claude-mods-go/cmd/modgo@latest</div>
+        <div class="status status-beta"><b>Beta.</b> A pre-release: the API may change before v0.2.0. Pin the version, because @latest still installs the older v0.1.0.</div>
+        <div class="cmd mono">go install github.com/taumatix/claude-mods-go/cmd/modgo@v0.2.0-beta.1</div>
         <div class="card-links"><a href="https://github.com/taumatix/claude-mods-go#readme">Readme</a><a href="https://github.com/taumatix/claude-mods-go/blob/main/UPSTREAM.md">Upstream pin</a></div>
       </article>
       <article class="card" data-repo="iterm2-claude-bridge">
@@ -185,12 +185,12 @@
       <table>
         <thead><tr><th>Library</th><th>Built against</th><th>Pin file</th></tr></thead>
         <tbody>
-          <tr><td>homeassistant-go</td><td class="wrapcell">Home Assistant core at a pinned release, its icon set, the paho MQTT clients</td><td><a href="https://github.com/taumatix/homeassistant-go/blob/main/UPSTREAM.md">UPSTREAM.md</a></td></tr>
-          <tr><td>claude-agent-sdk-go</td><td class="wrapcell">Official Python Agent SDK (a git commit)</td><td><a href="https://github.com/taumatix/claude-agent-sdk-go/blob/main/UPSTREAM.md">UPSTREAM.md</a></td></tr>
-          <tr><td>natsmqtt5</td><td class="wrapcell">MQTT Version 5.0, OASIS Standard, 2019-03-07</td><td><a href="https://github.com/taumatix/natsmqtt5/blob/main/UPSTREAM.md">UPSTREAM.md</a></td></tr>
-          <tr><td>ripple</td><td class="wrapcell">Go module index feed, GitHub REST API version</td><td><a href="https://github.com/taumatix/ripple/blob/main/UPSTREAM.md">UPSTREAM.md</a></td></tr>
+          <tr><td>homeassistant-go</td><td class="wrapcell">Home Assistant at a pinned release and its icon set, Mosquitto, the paho MQTT clients</td><td><a href="https://github.com/taumatix/homeassistant-go/blob/main/UPSTREAM.md">UPSTREAM.md</a></td></tr>
+          <tr><td>claude-agent-sdk-go</td><td class="wrapcell">Official Python Agent SDK, Claude Code CLI</td><td><a href="https://github.com/taumatix/claude-agent-sdk-go/blob/main/UPSTREAM.md">UPSTREAM.md</a></td></tr>
+          <tr><td>natsmqtt5</td><td class="wrapcell">MQTT Version 5.0 (OASIS Standard, 2019-03-07), the SCRAM RFCs, nats-server, nats.go, paho</td><td><a href="https://github.com/taumatix/natsmqtt5/blob/main/UPSTREAM.md">UPSTREAM.md</a></td></tr>
+          <tr><td>ripple</td><td class="wrapcell">Package registry APIs (Go, npm, PyPI, crates.io, Maven and more), code-host APIs (GitHub, GitLab, Gitea and more), OSV</td><td><a href="https://github.com/taumatix/ripple/blob/main/UPSTREAM.md">UPSTREAM.md</a></td></tr>
           <tr><td>claude-mods-go</td><td class="wrapcell">Claude Code and the mods documentation</td><td><a href="https://github.com/taumatix/claude-mods-go/blob/main/UPSTREAM.md">UPSTREAM.md</a></td></tr>
-          <tr><td>anthropic-swift</td><td class="wrapcell">Anthropic API version, files and skills betas, model IDs</td><td><a href="https://github.com/taumatix/anthropic-swift/blob/main/UPSTREAM.md">UPSTREAM.md</a></td></tr>
+          <tr><td>anthropic-swift</td><td class="wrapcell">Anthropic API version, files and skills betas, the official Python SDK, model IDs</td><td><a href="https://github.com/taumatix/anthropic-swift/blob/main/UPSTREAM.md">UPSTREAM.md</a></td></tr>
           <tr><td>iterm2-go</td><td class="wrapcell">iTerm2 API protocol definition and application behaviour</td><td><a href="https://github.com/taumatix/iterm2-go/blob/main/UPSTREAM.md">UPSTREAM.md</a></td></tr>
           <tr><td>iterm2-claude-bridge</td><td class="wrapcell">iterm2-go, iTerm2 behaviour, tmux, OpenSSH, Claude Code hooks</td><td><a href="https://github.com/taumatix/iterm2-claude-bridge/blob/main/UPSTREAM.md">UPSTREAM.md</a></td></tr>
         </tbody>
