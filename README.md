@@ -8,20 +8,25 @@ GitHub Pages (source: GitHub Actions). `tools/` is never served.
 - `index.html`, `notes/`: pages. Each carries its own header and footer.
 - `assets/`: stylesheet, theme and version-badge script, favicon, `og.png`.
 - `tools/og.html`: source of `assets/og.png`. Regenerate it with headless Chrome at 1200x630.
-- `tools/check_site.py`: the CI check. Local links resolve and no private repository is named.
+- `tools/check_site.py`: the CI check, tested by `tools/test_check_site.py`. See "Keeping it current".
 
 Preview: `python3 -m http.server --directory .`, then open `http://127.0.0.1:8000/`. Add `?theme=dark` to
 check dark mode.
 
-The project list is written by hand, so adding or releasing a library or tool means editing `index.html`. The
-version badges refresh from the GitHub API in the browser and fall back to the baked-in value.
+The project list is written by hand, so adding or releasing a library or tool means editing `index.html`. A
+badge with `data-version` refreshes from the latest stable release in the browser. A card for a newer
+pre-release omits it and names that version in its install command.
 
 Licensed under Apache-2.0.
 
 ## Keeping it current
 
-- A new public project must be added to `index.html`. `tools/check_site.py` lists the org's public
-  repositories and fails if one is not linked, on every PR and in a weekly run.
-- Difficulties and findings from building the projects become a post under `notes/`.
+`python3 tools/check_site.py` compares `index.html` with the org's public repositories, on every PR and in a
+weekly run. It fails on a missing card or pin-table row, a badge or install command behind the newest release,
+a status that contradicts the version (Stable before 1.0, Beta after it), a wrong licence, a wrong count, or
+an API it could not reach. So a new release turns the check red until the page is updated.
 
-Every project card carries a status (Stable, Beta or Experimental) with a one-line reason; `tools/check_site.py` fails a card without one. Revisit it when a project reaches 1.0 or an unverified edge gets a real test.
+It cannot check prose: card descriptions, status reasons and what each pin-table row names. Compare those
+with the project's README and `UPSTREAM.md` when the project changes.
+
+Difficulties and findings from building the projects become a post under `notes/`.

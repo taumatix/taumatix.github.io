@@ -16,7 +16,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: python3 tools/test_check_site.py
       - run: python3 tools/check_site.py
+        env:
+          # Unauthenticated calls share a per-IP rate limit on hosted runners.
+          GITHUB_TOKEN: ${{ github.token }}
 
   deploy:
     needs: site
