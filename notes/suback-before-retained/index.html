@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A SUBACK does not mean the retained messages have arrived | Taumatix</title>
+  <meta name="description" content="A homeassistant-go test recorded an MQTT message twice, only in CI. The in-process broker sends the SUBACK before it replays retained messages.">
+  <link rel="canonical" href="https://taumatix.dev/notes/suback-before-retained/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="/assets/logo.png" width="32" height="32" alt="">
+      Taumatix
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/#projects">Projects</a>
+      <a href="/#trust">How we build</a>
+      <a href="/#pins">Upstream pins</a>
+      <a href="/notes/">Notes</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn" href="https://github.com/taumatix">GitHub</a>
+      <button class="btn icon-btn" id="theme" type="button" aria-label="Toggle colour theme">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14V1z"/><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main>
+<article class="article">
+  <a href="/notes/">&larr; Notes</a>
+  <h1>A SUBACK does not mean the retained messages have arrived</h1>
+  <p class="meta"><time datetime="2026-11-30">30 Nov 2026</time></p>
+
+  <p><a href="https://homeassistant-go.taumatix.dev/">homeassistant-go</a> has a test that records everything each device puts on the wire. An observer subscribes to <code>#</code> on an in-process broker, <a href="https://github.com/mochi-mqtt/server">mochi-mqtt</a> 2.7.9, waits for the SUBACK, and then a device announces itself. In one CI job, three of the recorded domains showed the retained discovery config published twice. The change under test added documentation and did not change what the library does.</p>
+
+  <h2>What did not explain it</h2>
+  <p>The same test had passed in another job of the same run. On a laptop it passed 25 times in a row, then 30 more with the race detector on one and two CPUs. Our first suspect was our own client sending the subscription twice, once from <code>Subscribe</code> and once from its resubscribe-on-connect handler. The code ruled that out: on a first connection, <code>Connect</code> waits for that handler, and nothing is subscribed yet.</p>
+
+  <h2>What did</h2>
+  <p>In the broker, handling a SUBSCRIBE goes in this order: add the subscription, write the SUBACK, then send the retained messages that match.</p>
+<pre><code>err := cl.WritePacket(ack)          // the subscriber's Subscribe returns
+// ...
+for i, sub := range pk.Filters {
+    // ...
+    s.publishRetainedToClient(cl, sub, filterExisted[i])
+}</code></pre>
+  <p>A retained message published between those two steps reaches the new subscriber twice: once live, because the subscription already exists, and once from the replay, which now finds it. The window is normally too small to hit. A busy CI runner can pause the broker's goroutine inside it.</p>
+  <p>To check, we added a 200&nbsp;ms sleep after the SUBACK in a scratch copy of the broker, and ran the tests of those three domains against it, on the code from before the change. All three failed with messages recorded twice, so the change was not the cause.</p>
+
+  <h2>The fix</h2>
+  <p>This broker handles one client's packets in turn. So after subscribing, the observer publishes a marker on its own connection and waits to receive it. By the time the marker arrives, the SUBSCRIBE has been fully handled, replay included. With the sleep still in place, the whole test then passed.</p>
+  <p>A longer pause after the SUBACK would only have made the failure rarer. The marker waits for the event itself. It relies on how this broker orders its work, so check yours before copying it.</p>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>&copy; 2026 Taumatix. Projects are Apache-2.0 unless a repository says otherwise.</div>
+    <nav aria-label="Footer"><a href="https://github.com/taumatix">GitHub</a><a href="https://github.com/taumatix/taumatix.github.io">Source of this site</a><a href="/">Home</a></nav>
+  </div>
+</footer>
+<script src="/assets/site.js"></script>
+</body>
+</html>
