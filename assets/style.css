@@ -180,8 +180,6 @@ section.alt { background: var(--bg-soft); border-top: 1px solid var(--border); b
 .status.status-stable, .status.status-beta, .status.status-experimental { border-left-color: var(--sc); }
 .status.status-stable b, .status.status-beta b, .status.status-experimental b { color: var(--sc); }
 .pill { display: inline-block; font-size: 13px; padding: 2px 12px; border-radius: 999px; color: var(--sc); border: 1px solid var(--sc); }
-.legend { margin-bottom: 8px; }
-.legend .col h3 { margin-bottom: 10px; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .status-stable { --sc: #3fb950; }
   :root:not([data-theme="light"]) .status-beta { --sc: #a79bff; }

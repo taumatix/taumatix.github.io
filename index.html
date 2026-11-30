@@ -70,16 +70,11 @@
   <div class="wrap">
     <div class="section-head">
       <h2>Projects</h2>
-      <p>Some are libraries you import. Some are tools you run. Not all of them are ready for production use: each card says where it stands and why. Versions load from the latest GitHub release.</p>
-    </div>
-    <div class="cols legend">
-      <div class="col"><h3><span class="pill status-stable">Stable</span></h3><p>Version 1.0 or later. Public API changes are additive; a break means a major version and a MIGRATION.md.</p></div>
-      <div class="col"><h3><span class="pill status-beta">Beta</span></h3><p>Pre-1.0 and tested end to end, but the API can still change in a minor release. Pin the version.</p></div>
-      <div class="col"><h3><span class="pill status-experimental">Experimental</span></h3><p>A first release, or an edge that no automated test has exercised against the real thing. Try it, do not depend on it.</p></div>
+      <p>Grouped by maturity: not all of them are ready for production use, and each card says why it stands where it does. A card's tag tells a library you import from a program you run; a program's Go packages carry no stability promise unless its repository says so. Versions load from the latest GitHub release.</p>
     </div>
 
-    <h3 class="sub-head" id="libraries">Libraries</h3>
-    <p class="sub-lede">Packages to import into your own code.</p>
+    <h3 class="sub-head" id="stable"><span class="pill status-stable">Stable</span></h3>
+    <p class="sub-lede">Version 1.0 or later. Public API changes are additive; a break means a major version and a MIGRATION.md.</p>
     <div class="grid">
       <article class="card" data-repo="homeassistant-go">
         <div class="card-top"><h3><a href="https://github.com/taumatix/homeassistant-go">homeassistant-go</a></h3><span class="version" data-version>v1.0.0</span></div>
@@ -87,7 +82,7 @@
         <div class="tags"><span class="tag kind lib">Library</span><span class="tag">Go</span><span class="tag plain">Apache-2.0</span></div>
         <div class="status status-stable"><b>Stable.</b> 1.x. Known cases where a command or a state can go wrong are listed first in its ROADMAP.</div>
         <div class="cmd mono">go get github.com/taumatix/homeassistant-go</div>
-        <div class="card-links"><a href="https://homeassistant-go.taumatix.dev/">Docs</a><a href="https://github.com/taumatix/homeassistant-go/blob/main/UPSTREAM.md">Upstream pin</a></div>
+        <div class="card-links"><a href="https://homeassistant-go.taumatix.dev/">Website</a><a href="https://pkg.go.dev/github.com/taumatix/homeassistant-go">GoDoc</a><a href="https://github.com/taumatix/homeassistant-go/blob/main/UPSTREAM.md">Upstream pin</a></div>
       </article>
       <article class="card" data-repo="claude-agent-sdk-go">
         <div class="card-top"><h3><a href="https://github.com/taumatix/claude-agent-sdk-go">claude-agent-sdk-go</a></h3><span class="version" data-version>v1.0.0</span></div>
@@ -95,8 +90,21 @@
         <div class="tags"><span class="tag kind lib">Library</span><span class="tag">Go</span><span class="tag plain">Apache-2.0</span></div>
         <div class="status status-stable"><b>Stable.</b> 1.x. Semantic Versioning, and CI fails a pull request that makes an incompatible public API change.</div>
         <div class="cmd mono">go get github.com/taumatix/claude-agent-sdk-go</div>
-        <div class="card-links"><a href="https://pkg.go.dev/github.com/taumatix/claude-agent-sdk-go">Docs</a><a href="https://github.com/taumatix/claude-agent-sdk-go/blob/main/UPSTREAM.md">Upstream pin</a></div>
+        <div class="card-links"><a href="https://pkg.go.dev/github.com/taumatix/claude-agent-sdk-go">GoDoc</a><a href="https://github.com/taumatix/claude-agent-sdk-go/blob/main/UPSTREAM.md">Upstream pin</a></div>
       </article>
+      <article class="card" data-repo="natsmqtt5">
+        <div class="card-top"><h3><a href="https://github.com/taumatix/natsmqtt5">natsmqtt5</a></h3><span class="version" data-version>v1.2.2</span></div>
+        <p>An MQTT v5 broker that uses the NATS server you already run as its messaging core. Run it as a server; the Go packages are there if you want to embed it.</p>
+        <div class="tags"><span class="tag kind">Server</span><span class="tag">Go</span><span class="tag plain">Apache-2.0</span><span class="tag plain">MQTT 5.0</span></div>
+        <div class="status status-stable"><b>Stable.</b> 1.x. MQTT 5 conformance gaps are known and ordered in its ROADMAP.</div>
+        <div class="cmd mono">go install github.com/taumatix/natsmqtt5/cmd/natsmqtt5@latest</div>
+        <div class="card-links"><a href="https://github.com/taumatix/natsmqtt5#readme">Readme</a><a href="https://github.com/taumatix/natsmqtt5/blob/main/UPSTREAM.md">Upstream pin</a></div>
+      </article>
+    </div>
+
+    <h3 class="sub-head spaced" id="beta"><span class="pill status-beta">Beta</span></h3>
+    <p class="sub-lede">Pre-1.0 and tested end to end, but the API can still change in a minor release. Pin the version.</p>
+    <div class="grid">
       <article class="card" data-repo="anthropic-swift">
         <div class="card-top"><h3><a href="https://github.com/taumatix/anthropic-swift">anthropic-swift</a></h3><span class="version" data-version>v0.12.0</span></div>
         <p>Swift client for the Anthropic Claude API: messages, streaming, tool use, files and skills.</p>
@@ -105,27 +113,13 @@
         <div class="cmd mono">.package(url: "https://github.com/taumatix/anthropic-swift", from: "0.12.0")</div>
         <div class="card-links"><a href="https://github.com/taumatix/anthropic-swift#readme">Readme</a><a href="https://github.com/taumatix/anthropic-swift/blob/main/UPSTREAM.md">Upstream pin</a></div>
       </article>
-      <article class="card" data-repo="iterm2-go">
-        <div class="card-top"><h3><a href="https://github.com/taumatix/iterm2-go">iterm2-go</a></h3><span class="version" data-version>v0.9.0</span></div>
-        <p>Go client for the iTerm2 API: control windows, tabs and sessions, and subscribe to notifications.</p>
-        <div class="tags"><span class="tag kind lib">Library</span><span class="tag">Go</span><span class="tag plain">GPL-2.0-or-later</span></div>
-        <div class="status status-experimental"><b>Experimental.</b> No automated test has talked to a real iTerm2; the tests drive a fake.</div>
-        <div class="cmd mono">go get github.com/taumatix/iterm2-go</div>
-        <div class="card-links"><a href="https://pkg.go.dev/github.com/taumatix/iterm2-go">Docs</a><a href="https://github.com/taumatix/iterm2-go/blob/main/UPSTREAM.md">Upstream pin</a></div>
-      </article>
-
-    </div>
-
-    <h3 class="sub-head spaced" id="tools">Tools and servers</h3>
-    <p class="sub-lede">Programs to install and run. They are not meant to be imported, and their Go packages carry no stability promise unless the repository says so.</p>
-    <div class="grid">
-      <article class="card" data-repo="natsmqtt5">
-        <div class="card-top"><h3><a href="https://github.com/taumatix/natsmqtt5">natsmqtt5</a></h3><span class="version" data-version>v1.2.2</span></div>
-        <p>An MQTT v5 broker that uses the NATS server you already run as its messaging core. Run it as a server; the Go packages are there if you want to embed it.</p>
-        <div class="tags"><span class="tag kind">Server</span><span class="tag">Go</span><span class="tag plain">Apache-2.0</span><span class="tag plain">MQTT 5.0</span></div>
-        <div class="status status-stable"><b>Stable.</b> 1.x. MQTT 5 conformance gaps are known and ordered in its ROADMAP.</div>
-        <div class="cmd mono">go install github.com/taumatix/natsmqtt5/cmd/natsmqtt5@latest</div>
-        <div class="card-links"><a href="https://github.com/taumatix/natsmqtt5#readme">Readme</a><a href="https://github.com/taumatix/natsmqtt5/blob/main/UPSTREAM.md">Upstream pin</a></div>
+      <article class="card" data-repo="claude-mods-go">
+        <div class="card-top"><h3><a href="https://github.com/taumatix/claude-mods-go">claude-mods-go</a></h3><span class="version">v0.2.0-beta.1</span></div>
+        <p>Write Claude Code mods in Go. The modgo tool packages a Go program as a mods plugin; the runtime library is what the program imports.</p>
+        <div class="tags"><span class="tag kind">CLI + library</span><span class="tag">Go</span><span class="tag plain">Apache-2.0</span></div>
+        <div class="status status-beta"><b>Beta.</b> A pre-release: the API may change before v0.2.0. Pin the version, because @latest still installs the older v0.1.0.</div>
+        <div class="cmd mono">go install github.com/taumatix/claude-mods-go/cmd/modgo@v0.2.0-beta.1</div>
+        <div class="card-links"><a href="https://pkg.go.dev/github.com/taumatix/claude-mods-go@v0.2.0-beta.1/mods">GoDoc</a><a href="https://github.com/taumatix/claude-mods-go#readme">Readme</a><a href="https://github.com/taumatix/claude-mods-go/blob/main/UPSTREAM.md">Upstream pin</a></div>
       </article>
       <article class="card" data-repo="ripple">
         <div class="card-top"><h3><a href="https://github.com/taumatix/ripple">ripple</a></h3><span class="version" data-version>v0.4.0</span></div>
@@ -135,13 +129,18 @@
         <div class="cmd mono">go install github.com/taumatix/ripple/cmd/ripple@latest</div>
         <div class="card-links"><a href="https://github.com/taumatix/ripple#readme">Readme</a><a href="https://github.com/taumatix/ripple/blob/main/UPSTREAM.md">Upstream pin</a></div>
       </article>
-      <article class="card" data-repo="claude-mods-go">
-        <div class="card-top"><h3><a href="https://github.com/taumatix/claude-mods-go">claude-mods-go</a></h3><span class="version">v0.2.0-beta.1</span></div>
-        <p>Write Claude Code mods in Go. The modgo tool packages a Go program as a mods plugin; the runtime library is what the program imports.</p>
-        <div class="tags"><span class="tag kind">CLI + library</span><span class="tag">Go</span><span class="tag plain">Apache-2.0</span></div>
-        <div class="status status-beta"><b>Beta.</b> A pre-release: the API may change before v0.2.0. Pin the version, because @latest still installs the older v0.1.0.</div>
-        <div class="cmd mono">go install github.com/taumatix/claude-mods-go/cmd/modgo@v0.2.0-beta.1</div>
-        <div class="card-links"><a href="https://github.com/taumatix/claude-mods-go#readme">Readme</a><a href="https://github.com/taumatix/claude-mods-go/blob/main/UPSTREAM.md">Upstream pin</a></div>
+    </div>
+
+    <h3 class="sub-head spaced" id="experimental"><span class="pill status-experimental">Experimental</span></h3>
+    <p class="sub-lede">A first release, or an edge that no automated test has exercised against the real thing. Try it, do not depend on it.</p>
+    <div class="grid">
+      <article class="card" data-repo="iterm2-go">
+        <div class="card-top"><h3><a href="https://github.com/taumatix/iterm2-go">iterm2-go</a></h3><span class="version" data-version>v0.9.0</span></div>
+        <p>Go client for the iTerm2 API: control windows, tabs and sessions, and subscribe to notifications.</p>
+        <div class="tags"><span class="tag kind lib">Library</span><span class="tag">Go</span><span class="tag plain">GPL-2.0-or-later</span></div>
+        <div class="status status-experimental"><b>Experimental.</b> No automated test has talked to a real iTerm2; the tests drive a fake.</div>
+        <div class="cmd mono">go get github.com/taumatix/iterm2-go</div>
+        <div class="card-links"><a href="https://pkg.go.dev/github.com/taumatix/iterm2-go">GoDoc</a><a href="https://github.com/taumatix/iterm2-go/blob/main/UPSTREAM.md">Upstream pin</a></div>
       </article>
       <article class="card" data-repo="iterm2-claude-bridge">
         <div class="card-top"><h3><a href="https://github.com/taumatix/iterm2-claude-bridge">iterm2-claude-bridge</a></h3><span class="version" data-version>v0.6.1</span></div>
