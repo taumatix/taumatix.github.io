@@ -39,6 +39,10 @@
       <p>What went wrong, what we changed, and why.</p>
     </div>
     <div class="notes">
+      <a class="note" href="/notes/suback-before-retained/">
+        <time datetime="2026-11-30">30 Nov 2026</time>
+        <div><h3>A SUBACK does not mean the retained messages have arrived</h3><p>A test recorded one MQTT message twice, only in CI. The broker acknowledges a subscription before it replays what it retained.</p></div>
+      </a>
       <a class="note" href="/notes/upstream-pins/">
         <time datetime="2026-11-26">26 Nov 2026</time>
         <div><h3>A green test suite does not tell you the port is current</h3><p>claude-agent-sdk-go passed its tests for six months while the Python SDK it ports moved hundreds of commits ahead.</p></div>
