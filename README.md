@@ -33,3 +33,31 @@ It cannot check prose: card descriptions, status reasons and what each pin-table
 with the project's README and `UPSTREAM.md` when the project changes.
 
 Difficulties and findings from building the projects become a post under `notes/`.
+
+## Project websites
+
+`sitegen/` builds those websites in this theme. A project keeps `site/site.json` and `site/src/*.md`, and
+commits what the generator writes to `site/public/`:
+
+```sh
+go run github.com/taumatix/taumatix.github.io/sitegen@v0.1.0 -dir site          # write
+go run github.com/taumatix/taumatix.github.io/sitegen@v0.1.0 -dir site -check   # fail if stale (CI)
+```
+
+`site.json` takes `repo`, `title`, `description`, `headline` (`*words*` get the gradient), `lede`, `status`
+(`stable`, `beta` or `experimental`), `prerelease` (a version, only when the newest release is a
+pre-release), `license`, `install`, `godoc` (libraries), `footer_note` and `pages`, a list of
+`{slug, title, summary, nav}`. Each page is `src/<slug>.md`, and `src/index.md` is the front page.
+
+Links between pages start with `/`. A broken link, a missing anchor or a `github.com/taumatix/<repo>/blob/main/`
+path that is not in the checkout fails the build. A snippet can come from a file the project's tests compile:
+
+````md
+```go include=example_test.go#connect
+```
+````
+
+takes the lines between `// site:begin connect` and `// site:end connect`.
+
+The theme is `assets/`, embedded into the generator, so a project picks up a theme change by moving to a
+newer `sitegen` version.
