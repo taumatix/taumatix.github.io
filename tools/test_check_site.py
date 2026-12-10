@@ -120,6 +120,12 @@ class LandingPage(unittest.TestCase):
         self.assertIsNone(check_site.website_of(None))
         self.assertEqual(check_site.website_of("https://alpha.example"), "https://alpha.example")
 
+    def test_a_project_without_its_own_website(self):
+        for website in (None, "https://alpha.example"):
+            errors = check_site.check_websites({"alpha": repo(website=website)})
+            self.assertIn("https://alpha.taumatix.dev/", errors[0])
+        self.assertEqual(check_site.check_websites({"alpha": repo(website="https://alpha.taumatix.dev/")}), [])
+
     def test_a_prerelease_godoc_link_names_the_version(self):
         shown = dict(version="v0.2.0-beta.1", attr="", cmd="go get github.com/taumatix/alpha@v0.2.0-beta.1")
         repos = {"alpha": repo("v0.2.0-beta.1", prerelease=True)}

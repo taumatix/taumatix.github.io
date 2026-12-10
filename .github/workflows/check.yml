@@ -16,6 +16,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go vet ./... && go test ./...
       - run: python3 tools/test_check_site.py
       - run: python3 tools/check_site.py
         env:
@@ -38,6 +42,7 @@ jobs:
         run: |
           mkdir _site
           cp -r index.html 404.html CNAME assets notes _site/
+          rm _site/assets/*.go _site/assets/docs.*
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

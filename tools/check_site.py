@@ -159,6 +159,13 @@ def check_landing(html, repos):
     return errors
 
 
+def check_websites(repos):
+    """Every project has its own website. check_card makes the card link it."""
+    return [f"{name!r}: the repository homepage must be https://{name}.taumatix.dev/"
+            for name, repo in sorted(repos.items())
+            if (repo["website"] or "").rstrip("/") != f"https://{name}.taumatix.dev"]
+
+
 def check_pages():
     errors = []
     pages = [p for p in ROOT.rglob("*.html") if "tools" not in p.relative_to(ROOT).parts]
@@ -220,7 +227,6 @@ def main():
         errors.append(f"could not read the GitHub API ({exc}); the landing page was not compared")
     else:
         errors += [f"index.html: {e}" for e in check_landing((ROOT / "index.html").read_text(), projects)]
-
     cname = (ROOT / "CNAME").read_text().strip()
     if cname != "taumatix.dev":
         errors.append(f"CNAME is {cname!r}, want 'taumatix.dev'")
