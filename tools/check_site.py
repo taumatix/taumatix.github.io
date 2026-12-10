@@ -227,6 +227,7 @@ def main():
         errors.append(f"could not read the GitHub API ({exc}); the landing page was not compared")
     else:
         errors += [f"index.html: {e}" for e in check_landing((ROOT / "index.html").read_text(), projects)]
+        errors += check_websites(projects)
     cname = (ROOT / "CNAME").read_text().strip()
     if cname != "taumatix.dev":
         errors.append(f"CNAME is {cname!r}, want 'taumatix.dev'")

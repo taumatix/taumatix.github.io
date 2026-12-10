@@ -32,6 +32,9 @@ website from the repository's homepage field, so set that field. So a new releas
 It cannot check prose: card descriptions, status reasons and what each pin-table row names. Compare those
 with the project's README and `UPSTREAM.md` when the project changes.
 
+Every project has its own website at `<repo>.taumatix.dev`, and the check fails for a repository whose
+homepage field says otherwise.
+
 Difficulties and findings from building the projects become a post under `notes/`.
 
 ## Project websites
