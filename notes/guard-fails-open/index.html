@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Claude Code guard hook that crashes lets the call run | Taumatix</title>
+  <meta name="description" content="Claude Code skips a hook that throws or cannot start. A mod that is meant to refuse commands needs a .catch handler that refuses too.">
+  <link rel="canonical" href="https://taumatix.dev/notes/guard-fails-open/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="/assets/logo.png" width="32" height="32" alt="">
+      Taumatix
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/#projects">Projects</a>
+      <a href="/#trust">How we build</a>
+      <a href="/#pins">Upstream pins</a>
+      <a href="/notes/">Notes</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn" href="https://github.com/taumatix">GitHub</a>
+      <button class="btn icon-btn" id="theme" type="button" aria-label="Toggle colour theme">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14V1z"/><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main>
+<article class="article">
+  <a href="/notes/">&larr; Notes</a>
+  <h1>A Claude Code guard hook that crashes lets the call run</h1>
+  <p class="meta"><time datetime="2026-12-11">11 Dec 2026</time></p>
+
+  <p>A Claude Code mod can refuse a tool call: a <code>tool.call</code> hook returns <code>{ deny: reason }</code>. When that hook throws, times out or returns the wrong shape before calling <code>next</code>, Claude Code skips it and carries on as if the mod were not there.</p>
+  <p>On Claude Code 2.1.332 we built a guard with <a href="https://claude-mods-go.taumatix.dev/">claude-mods-go</a> and broke it three ways: the handler returned an error, the handler panicked, and the plugin's binary was deleted. Each time the Bash command it was guarding ran. The only trace was a line saying the hook was skipped.</p>
+
+  <h2>The fix</h2>
+  <p>A hook registration takes a <code>.catch</code> handler, which runs when the hook fails. For a guard, it has to refuse:</p>
+<pre><code>on('tool.call', { tool: 'Bash' }, guard).catch(async ($, e, next) => {
+  return { deny: 'guard failed, command refused' }
+})</code></pre>
+  <p><code>tool.check</code> takes <code>{ decision: 'deny', reason }</code> there, and <code>prompt.submit</code> takes <code>{ drop: reason }</code>. Keep the handler independent of whatever might have broken. Ours returns a constant and does not call the Go program.</p>
+  <p><code>claude plugin validate</code> tells the two apart: it lists a <code>gating hook without .catch</code>, or <code>with .catch</code>.</p>
+  <p>If your mod is written in Go, claude-mods-go v0.2.0-beta.2 adds this with <code>mods.New("guard").FailClosed()</code>.</p>
+
+  <h2>What it does not cover</h2>
+  <p>A plugin that Claude Code never loads has no <code>.catch</code> to run. A rule that has to hold without the mod belongs in Claude Code's permission rules.</p>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>&copy; 2026 Taumatix. Projects are Apache-2.0 unless a repository says otherwise.</div>
+    <nav aria-label="Footer"><a href="https://github.com/taumatix">GitHub</a><a href="https://github.com/taumatix/taumatix.github.io">Source of this site</a><a href="/">Home</a></nav>
+  </div>
+</footer>
+<script src="/assets/site.js"></script>
+</body>
+</html>

@@ -39,6 +39,10 @@
       <p>What went wrong, what we changed, and why.</p>
     </div>
     <div class="notes">
+      <a class="note" href="/notes/guard-fails-open/">
+        <time datetime="2026-12-11">11 Dec 2026</time>
+        <div><h3>A Claude Code guard hook that crashes lets the call run</h3><p>A mod that refuses commands is skipped when it throws or cannot start. It needs a .catch handler that refuses too.</p></div>
+      </a>
       <a class="note" href="/notes/suback-before-retained/">
         <time datetime="2026-11-30">30 Nov 2026</time>
         <div><h3>A SUBACK does not mean the retained messages have arrived</h3><p>A test recorded one MQTT message twice, only in CI. The broker acknowledges a subscription before it replays what it retained.</p></div>
