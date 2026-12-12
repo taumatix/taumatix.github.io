@@ -39,6 +39,10 @@
       <p>What went wrong, what we changed, and why.</p>
     </div>
     <div class="notes">
+      <a class="note" href="/notes/hook-timeout/">
+        <time datetime="2026-12-12">12 Dec 2026</time>
+        <div><h3>A Claude Code hook with no timeout holds the call for as long as it likes</h3><p>A guard that never answers keeps the call waiting. With a timeout, the CLI stops waiting and does not run it.</p></div>
+      </a>
       <a class="note" href="/notes/guard-fails-open/">
         <time datetime="2026-12-11">11 Dec 2026</time>
         <div><h3>A Claude Code guard hook that crashes lets the call run</h3><p>A mod that refuses commands is skipped when it throws or cannot start. It needs a .catch handler that refuses too.</p></div>
