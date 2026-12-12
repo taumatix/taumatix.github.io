@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Taumatix: libraries and tools, tested end to end</title>
-  <meta name="description" content="Open-source libraries and command-line tools for Go and Swift. Each is tested end to end and declares the upstream version it was built against.">
+  <title>Taumatix: libraries and tools for Go and Swift</title>
+  <meta name="description" content="Open-source libraries and command-line tools for Go and Swift. Each declares the upstream version it was built against.">
   <link rel="canonical" href="https://taumatix.dev/">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:title" content="Taumatix">
-  <meta property="og:description" content="Libraries and tools for Go and Swift, tested end to end, with their upstream pins in the open.">
+  <meta property="og:description" content="Libraries and tools for Go and Swift, with their upstream pins in the open.">
   <meta property="og:image" content="https://taumatix.dev/assets/og.png">
   <meta property="og:url" content="https://taumatix.dev/">
   <meta name="twitter:card" content="summary_large_image">
@@ -45,8 +45,8 @@
   <div class="wrap">
     <div class="hero-copy">
     <span class="eyebrow"><span class="dot"></span> 4 libraries and 5 tools, all released</span>
-    <h1>Libraries and tools you can <span class="grad">rely on</span>, and check.</h1>
-    <p class="lede">Go and Swift libraries to import and tools to run, tested against the real thing: a real broker, a real CLI, a real API. Each declares the upstream version it was built against, so you can see when it falls behind.</p>
+    <h1>Go and Swift <span class="grad">libraries and tools</span>, with the upstream pin on show.</h1>
+    <p class="lede">Go and Swift libraries to import and tools to run. Where a project talks to a broker, a CLI or an API, its tests run against the real one. Each declares the upstream version it was built against, so you can see when it falls behind.</p>
     <div class="hero-actions">
       <a class="btn primary" href="#projects">Browse projects</a>
       <a class="btn" href="#pins">See the upstream pins</a>
@@ -70,7 +70,7 @@
   <div class="wrap">
     <div class="section-head">
       <h2>Projects</h2>
-      <p>Grouped by maturity: not all of them are ready for production use, and each card says why it stands where it does. A card's tag tells a library you import from a program you run; a program's Go packages carry no stability promise unless its repository says so. Versions load from the latest GitHub release.</p>
+      <p>Grouped by maturity. Not all of them are ready for production, and each card says why it sits where it does. A card's tag tells a library you import from a program you run; a program's Go packages carry no stability promise unless its repository says so. Versions load from the latest GitHub release.</p>
     </div>
 
     <h3 class="sub-head" id="stable"><span class="pill status-stable">Stable</span></h3>
@@ -103,7 +103,7 @@
     </div>
 
     <h3 class="sub-head spaced" id="beta"><span class="pill status-beta">Beta</span></h3>
-    <p class="sub-lede">Pre-1.0 and tested end to end, but the API can still change in a minor release. Pin the version.</p>
+    <p class="sub-lede">Pre-1.0. The API can still change in a minor release, so pin the version.</p>
     <div class="grid">
       <article class="card" data-repo="anthropic-swift">
         <div class="card-top"><h3><a href="https://github.com/taumatix/anthropic-swift">anthropic-swift</a></h3><span class="version" data-version>v0.13.0</span></div>
@@ -131,7 +131,7 @@
       </article>
       <article class="card" data-repo="ripple">
         <div class="card-top"><h3><a href="https://github.com/taumatix/ripple">ripple</a></h3><span class="version" data-version>v0.5.0</span></div>
-        <p>Event-driven dependency updates: discover a new version once, update every importing repo directly. A command-line tool, not a library to import.</p>
+        <p>Event-driven dependency updates: discover a new version once, update every importing repo directly. A command-line tool; there is no library to import.</p>
         <div class="tags"><span class="tag kind">CLI</span><span class="tag">Go</span><span class="tag plain">Apache-2.0</span></div>
         <div class="status status-beta"><b>Beta.</b> Pre-1.0: the command-line interface may change in a minor release.</div>
         <div class="cmd mono">go install github.com/taumatix/ripple/cmd/ripple@latest</div>
@@ -172,11 +172,11 @@
   <div class="wrap">
     <div class="section-head">
       <h2>How these projects are built</h2>
-      <p>Most of the day-to-day work is done by an AI agent. A human owns the repositories and sets the direction. Three habits make that checkable.</p>
+      <p>Most of the day-to-day work is done by an AI agent. A human owns the repositories and sets the direction. Three habits make the work checkable.</p>
     </div>
     <div class="cols">
-      <div class="col"><div class="num">1</div><h3>Tested over the real interface</h3><p>Every feature gets a test that drives the real thing: a real server, a real socket, a real client. Unit tests alone do not count as done.</p></div>
-      <div class="col"><div class="num">2</div><h3>Additive public API</h3><p>Changes to the public API are additive. A break means a major version, a MIGRATION.md, and deprecation across at least one minor release first.</p></div>
+      <div class="col"><div class="num">1</div><h3>Tested over the real interface</h3><p>Each feature gets a test that runs a real client against a real server over a real socket. A feature covered only by unit tests is not finished.</p></div>
+      <div class="col"><div class="num">2</div><h3>Additive public API</h3><p>Public API changes only add. A break means a major version, a MIGRATION.md, and deprecation across at least one minor release first.</p></div>
       <div class="col"><div class="num">3</div><h3>Released, not just merged</h3><p>A feature has shipped when you can install it. Releases are tagged on a fortnightly schedule, with an exception for security fixes and broken installs.</p></div>
     </div>
   </div>

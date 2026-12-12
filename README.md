@@ -27,7 +27,7 @@ Licensed under Apache-2.0.
 weekly run. It fails on a missing card or pin-table row, a badge or install command behind the newest release,
 a status that contradicts the version (Stable before 1.0, Beta after it), a card outside its status's group,
 a missing GoDoc or website link, a wrong licence, a wrong count, or an API it could not reach. It learns of a
-website from the repository's homepage field, so set that field. So a new release turns the check red until the page is updated.
+website from the repository's homepage field, so set that field. A new release turns the check red until the page is updated.
 
 It cannot check prose: card descriptions, status reasons and what each pin-table row names. Compare those
 with the project's README and `UPSTREAM.md` when the project changes.
