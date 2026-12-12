@@ -53,14 +53,14 @@
   sha: 566e41f7a59377885693082d0e8436d8964a0491
   checked: 2026-11-26</code></pre>
   <ul>
-    <li><strong>A job can check it.</strong> The block is the single source of truth and nothing else holds a second copy.</li>
-    <li><strong>A user can check it.</strong> If a port is months behind, you can see that and decide whether to depend on it.</li>
-    <li><strong>The date is refreshed even when nothing drifted.</strong> An unrefreshed date looks the same as an unchecked one.</li>
-    <li><strong>Drift becomes a roadmap entry.</strong> Catching up in one piece nobody dares start is how the gap got to 446 commits. New upstream surface is shipped one piece at a time instead.</li>
+    <li>A script can check it. The block is the only copy of the pin.</li>
+    <li>A user can check it too. If a port is months behind, you can see that and decide whether to depend on it.</li>
+    <li>The date is refreshed even when nothing drifted, because an unrefreshed date looks the same as an unchecked one.</li>
+    <li>Drift becomes a roadmap entry. Nobody dared start a catch-up in one piece, which is how the gap got to 446 commits, so new upstream surface now ships a piece at a time.</li>
   </ul>
 
   <h2>Where it stands</h2>
-  <p>The gap has not closed. As of 26 Nov 2026 claude-agent-sdk-go is 576 commits behind its pinned upstream, and its <a href="https://github.com/taumatix/claude-agent-sdk-go/blob/main/UPSTREAM.md">UPSTREAM.md</a> says which areas have been brought level and when. The difference is that the number is now written down where you can read it.</p>
+  <p>The gap has not closed. As of 26 Nov 2026 claude-agent-sdk-go is 576 commits behind its pinned upstream, and its <a href="https://github.com/taumatix/claude-agent-sdk-go/blob/main/UPSTREAM.md">UPSTREAM.md</a> says which areas have been brought level and when. The number is now written down where you can read it.</p>
 </article>
 </main>
 <footer class="site-footer">
