@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Claude Code hook with no timeout holds the call for as long as it likes | Taumatix</title>
+  <meta name="description" content="A hook that never answers keeps a Claude Code tool call waiting. A timeout makes the CLI stop waiting and not run the call.">
+  <link rel="canonical" href="https://taumatix.dev/notes/hook-timeout/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="/assets/logo.png" width="32" height="32" alt="">
+      Taumatix
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/#projects">Projects</a>
+      <a href="/#trust">How we build</a>
+      <a href="/#pins">Upstream pins</a>
+      <a href="/notes/">Notes</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn" href="https://github.com/taumatix">GitHub</a>
+      <button class="btn icon-btn" id="theme" type="button" aria-label="Toggle colour theme">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14V1z"/><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main>
+<article class="article">
+  <a href="/notes/">&larr; Notes</a>
+  <h1>A Claude Code hook with no timeout holds the call for as long as it likes</h1>
+  <p class="meta"><time datetime="2026-12-12">12 Dec 2026</time></p>
+
+  <p>A guard that checks a tool call before it runs can fail in a way that is neither an error nor an answer: it never returns. We ran that against Claude Code 2.1.332 and 2.1.341, with a stand-in for the Messages API so the model asked for one Bash call, and a <code>PreToolUse</code> hook written with <a href="https://claude-agent-sdk-go.taumatix.dev/">claude-agent-sdk-go</a> that waited before answering.</p>
+
+  <h2>What happens</h2>
+  <ul>
+    <li><strong>With no timeout,</strong> the CLI waited for the hook for as long as it took. A handler that slept 85 seconds held the turn for 85 seconds, and the command ran when the handler finally returned an empty answer.</li>
+    <li><strong>With a timeout of 2 seconds,</strong> the CLI stopped waiting after 2 seconds, cancelled the handler and did not run the command, although the handler would have let it through.</li>
+  </ul>
+  <p>So a guard that hangs does not fail open or closed by itself. It holds the call, and whatever the handler eventually says decides.</p>
+
+  <h2>What to do</h2>
+  <p>Give every hook that guards a timeout, and make the refusal the thing that happens when it passes. In claude-agent-sdk-go that is <code>HookMatcher.Timeout</code>, together with <code>FailClosed</code> for the handler that returns an error or panics. The change that gives a <code>FailClosed</code> guard a 60 second timeout when it sets none is on main and not in a release yet.</p>
+
+  <h2>What we did not check</h2>
+  <p>Only <code>PreToolUse</code> was run. We did not try what the CLI does with a hook on other events that outlives its timeout, or what a timeout means for a hook that is still running when the session ends.</p>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>&copy; 2026 Taumatix. Projects are Apache-2.0 unless a repository says otherwise.</div>
+    <nav aria-label="Footer"><a href="https://github.com/taumatix">GitHub</a><a href="https://github.com/taumatix/taumatix.github.io">Source of this site</a><a href="/">Home</a></nav>
+  </div>
+</footer>
+<script src="/assets/site.js"></script>
+</body>
+</html>
